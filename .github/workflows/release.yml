@@ -19,7 +19,7 @@ jobs:
         run: |
           test -d update
           cd update
-          zip -r ../AA-update.zip .
+          zip -r -D ../AA-update.zip .
 
       - name: Publish release
         env:
