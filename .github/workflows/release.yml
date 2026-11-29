@@ -1,0 +1,31 @@
+name: AA Tracker Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build update package
+        run: |
+          test -d update
+          cd update
+          zip -r ../AA-update.zip .
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            AA-update.zip \
+            --title "AA Tracker $GITHUB_REF_NAME" \
+            --generate-notes
